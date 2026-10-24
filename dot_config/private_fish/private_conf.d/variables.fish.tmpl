@@ -3,7 +3,6 @@
 # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 set -gx EDITOR nvim
 set -gx VISUAL nvim
-set -gx GTK_USE_PORTAL 1
 set -gx MANPAGER "sh -c 'awk '\''{ gsub(/\x1B\[[0-9;]*m/, \"\", \$0); gsub(/.\x08/, \"\", \$0); print }'\'' | bat -plman'"
 set -gx MANWIDTH 100
 set -gx STARSHIP_CONFIG ~/.config/starship/starship.toml
@@ -19,7 +18,8 @@ set -gx FZF_DEFAULT_OPTS --layout=reverse --info=inline-right --cycle --highligh
 # ━━━━━━━━━ Fish ━━━━━━━━━
 set -g fish_greeting
 
-{{- if eq .chezmoi.os "linux" }}
+{{- if eq .chezmoi.hostname "arch" }}
+set -gx GTK_USE_PORTAL 1
 set -gx DOCKER_HOST unix://$XDG_RUNTIME_DIR/podman/podman.sock
 {{- end }}
 

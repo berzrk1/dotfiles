@@ -5,6 +5,7 @@
 .config/*         # Ignore everything by default
 LICENSE
 README.md
+AGENTS.md
 
 # ━━━━━━━━━ macOS allowlist ━━━━━━━━━
 {{- if eq .chezmoi.os "darwin" }}
@@ -20,10 +21,14 @@ README.md
 !.config/tmux
 !.config/kitty
 !.config/fish
-!.config/plasma-workspace
 !.config/bat
 !.config/starship
 !.config/nvim
+{{- end }}
+
+# ━━━━━━━━━ Arch allowlist ━━━━━━━━━
+{{- if eq .chezmoi.hostname "arch" }}
+!.config/plasma-workspace
 !.config/environment.d
 {{- end }}
 

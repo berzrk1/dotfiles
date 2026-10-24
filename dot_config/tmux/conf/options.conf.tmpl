@@ -1,4 +1,9 @@
+{{- if eq .chezmoi.hostname "kali" -}}
+# Fix clipboard in tmux inside Kali guest in VMware
+set -s set-clipboard off
+{{- else -}}
 set -s set-clipboard on
+{{- end }}
 #  ━━━━━━━━━ Global Options ━━━━━━━━━
 set -g mouse on             # Enable mouse
 set -g history-limit 50000  # Scrollback buffer
