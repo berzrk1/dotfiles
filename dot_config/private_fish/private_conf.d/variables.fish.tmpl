@@ -20,7 +20,7 @@ set -gx FZF_DEFAULT_OPTS --layout=reverse --info=inline-right --cycle --highligh
 set -g fish_greeting
 
 {{- if eq .chezmoi.os "linux" }}
-set -gx DOCKER_HOST unix://$XDG_RUNTIME_DIR/docker.sock
+set -gx DOCKER_HOST unix://$XDG_RUNTIME_DIR/podman/podman.sock
 {{- end }}
 
 # ━━━━━━━━━ PATH ━━━━━━━━━
