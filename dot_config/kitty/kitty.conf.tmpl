@@ -9,8 +9,12 @@ font_family FantasqueSansM Nerd Font Mono
 font_size   16.0
 
 #  ━━━━━━━━━ Window ━━━━━━━━━
+{{- if eq .chezmoi.hostname "kali" }}
+background_opacity 1.0
+{{- else }}
 background_opacity 0.8
 background_blur    1
+{{- end }}
 window_padding_width 1
 # tmux handles tabs and splits
 tab_bar_style hidden
@@ -21,7 +25,11 @@ visual_bell_duration 0
 
 #  ━━━━━━━━━ Theme: Carl (ported from Konsole) ━━━━━━━━━
 foreground #ffffff
+{{- if eq .chezmoi.hostname "kali" }}
+background #000000
+{{- else }}
 background #111216
+{{- end }}
 
 color0  #484848
 color8  #6d6d6d
