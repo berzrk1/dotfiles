@@ -5,8 +5,8 @@
 # session is looked up here instead of being passed in).
 #
 # Commands are found by the starship prompt (same on every machine):
-#   ╰─ cmd                 normal prompt, with its clock on the line above
-#   user@host:~/dir$ cmd   report prompt (Alt+O)
+#   ╰─ cmd                 normal prompt (Arch, macOS), with its clock on the line above
+#   user@host:~/dir$ cmd   report prompt (Kali)
 
 session=$(tmux display-message -p '#{session_id}')
 prompt='^╰─ |^[^ ]+@[^ :]+:[^ ]*[$#] '

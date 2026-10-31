@@ -8,7 +8,5 @@ if status is-interactive
             starship prompt $argv | string collect -N | string replace -r '^\e\[J' '' | string collect
         end
         enable_transience
-        bind -M default \eo report_prompt # Alt+O
-        bind -M insert \eo report_prompt
     end
 end

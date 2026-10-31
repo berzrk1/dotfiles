@@ -1,6 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Plain user@host:path$ prompt for report screenshots (toggle: Alt+O)
+# Plain user@host:path$ prompt, used on Kali (selected in variables.fish.tmpl)
 add_newline = false
 format = "$username[@](bold green)$hostname[:](bold)$directory${custom.sign} "
 
