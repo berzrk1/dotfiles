@@ -6,7 +6,11 @@ confirm_os_window_close 0
 
 #  ━━━━━━━━━ Font ━━━━━━━━━
 font_family FantasqueSansM Nerd Font Mono
+{{- if eq .chezmoi.hostname "kali" }}
+font_size   20.0
+{{- else }}
 font_size   16.0
+{{- end }}
 
 #  ━━━━━━━━━ Window ━━━━━━━━━
 {{- if eq .chezmoi.hostname "kali" }}
