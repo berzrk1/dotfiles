@@ -1,8 +1,12 @@
 #  ━━━━━━━━━ Startup ━━━━━━━━━
-# Attach to (or create) the "main" tmux session in every new window;
-# after detaching, drop into the login shell instead of closing the window
-shell sh -c 'tmux new-session -A -s main; exec "$SHELL" -l'
 confirm_os_window_close 0
+
+#  ━━━━━━━━━ Keyboard ━━━━━━━━━
+{{- if eq .chezmoi.os "darwin" }}
+kitty_mod cmd
+{{- else }}
+kitty_mod ctrl+alt
+{{- end }}
 
 #  ━━━━━━━━━ Font ━━━━━━━━━
 font_family FantasqueSansM Nerd Font Mono
@@ -20,8 +24,59 @@ background_opacity 0.8
 background_blur    1
 {{- end }}
 window_padding_width 1
-# tmux handles tabs and splits
-tab_bar_style hidden
+scrollback_lines 50000
+enabled_layouts splits,stack
+tab_bar_min_tabs 2
+tab_bar_style separator
+tab_separator ""
+tab_title_template " {index} {title} "
+active_tab_foreground #06101e
+active_tab_background #66def9
+active_tab_font_style bold
+inactive_tab_foreground #3e7a9b
+{{- if eq .chezmoi.hostname "kali" }}
+inactive_tab_background #000000
+{{- else }}
+inactive_tab_background #111216
+{{- end }}
+
+#  ━━━━━━━━━ Tabs (tmux windows) ━━━━━━━━━
+map ctrl+space>ctrl+space send_key ctrl+space
+map ctrl+space>t new_tab_with_cwd
+map ctrl+space>n set_tab_title
+map ctrl+space>] next_tab
+map ctrl+space>[ previous_tab
+map ctrl+space>a goto_tab 0
+map ctrl+space>q close_tab
+map ctrl+space>o close_other_tabs_in_os_window
+map ctrl+space>w select_tab
+
+#  ━━━━━━━━━ Panes (tmux panes) ━━━━━━━━━
+map ctrl+space>backslash combine : launch --location=vsplit --cwd=current : layout_action move_to_screen_edge right
+map ctrl+space>minus launch --location=hsplit --cwd=current
+map ctrl+space>ctrl+q close_window
+map ctrl+space>shift+. move_window_forward
+map ctrl+space>shift+, move_window_backward
+map ctrl+space>z toggle_layout stack
+map ctrl+space>v layout_action rotate
+map ctrl+space>h neighboring_window left
+map ctrl+space>j neighboring_window bottom
+map ctrl+space>k neighboring_window top
+map ctrl+space>l neighboring_window right
+map kitty_mod+r
+map ctrl+space>i start_resizing_window
+
+#  ━━━━━━━━━ Clipboard ━━━━━━━━━
+map ctrl+shift+c copy_to_clipboard
+map ctrl+shift+v paste_from_clipboard
+
+#  ━━━━━━━━━ Scrollback (tmux copy mode) ━━━━━━━━━
+env LESSUTFCHARDEF=E000-F8FF:p,F0000-FFFFD:p,100000-10FFFD:p
+map ctrl+space>enter show_scrollback
+map ctrl+space>p launch --type=background --stdin-source=@screen_scrollback sh -c 'mkdir -p ~/Documents/kitty-logs && cat > ~/Documents/kitty-logs/$(date +%Y-%m-%d_%H-%M-%S).txt'
+map ctrl+space>shift+p launch --type=background --stdin-source=@screen_scrollback --stdin-add-formatting sh -c 'exec "${XDG_CONFIG_HOME:-$HOME/.config}/kitty/save-html.sh"'
+map ctrl+, scroll_to_prompt -1
+map ctrl+. scroll_to_prompt 1
 
 #  ━━━━━━━━━ Bell ━━━━━━━━━
 enable_audio_bell no

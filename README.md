@@ -19,3 +19,18 @@ fisher update
 # Install tmux plugins
 # prefix + shift + I
 ```
+
+## Optional
+
+- `aha` (kitty: saves the scrollback as a colored HTML page with `ctrl+space` then `shift+p`)
+
+```sh
+# arch
+sudo pacman -S aha
+
+# kali
+sudo apt install aha
+
+# macOS
+brew install aha
+```
